@@ -1,0 +1,139 @@
+<h2>계산기 허브 레이아웃</h2>
+<p class="subtitle">6개 카드를 모바일 화면(max-w-lg)에 어떻게 배치할까요?</p>
+
+<div class="cards" style="display:flex;flex-direction:column;gap:24px;">
+
+  <!-- Option A: 2-column grid -->
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-body">
+      <h3>A. 2열 균등 그리드 (3행 x 2열)</h3>
+      <p>카드 6개가 2열로 깔끔하게 정렬. 각 카드는 아이콘 + 제목 + 한줄설명 + 계좌배지</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+        <div style="background:#f1f5f9;border-radius:12px;padding:14px;text-align:center;">
+          <div style="font-size:24px;margin-bottom:4px;">💰</div>
+          <div style="font-weight:600;font-size:13px;">연금저축 · IRP</div>
+          <div style="font-size:11px;color:#64748b;margin-top:2px;">세액공제 계산</div>
+          <div style="margin-top:6px;display:flex;gap:3px;justify-content:center;flex-wrap:wrap;">
+            <span style="background:#dbeafe;color:#1e40af;font-size:9px;padding:1px 6px;border-radius:99px;">연금저축</span>
+            <span style="background:#dbeafe;color:#1e40af;font-size:9px;padding:1px 6px;border-radius:99px;">IRP</span>
+          </div>
+        </div>
+        <div style="background:#f1f5f9;border-radius:12px;padding:14px;text-align:center;">
+          <div style="font-size:24px;margin-bottom:4px;">📊</div>
+          <div style="font-weight:600;font-size:13px;">ISA</div>
+          <div style="font-size:11px;color:#64748b;margin-top:2px;">손익통산 · 비과세</div>
+          <div style="margin-top:6px;">
+            <span style="background:#dcfce7;color:#166534;font-size:9px;padding:1px 6px;border-radius:99px;">ISA</span>
+          </div>
+        </div>
+        <div style="background:#f1f5f9;border-radius:12px;padding:14px;text-align:center;">
+          <div style="font-size:24px;margin-bottom:4px;">🌍</div>
+          <div style="font-weight:600;font-size:13px;">해외주식</div>
+          <div style="font-size:11px;color:#64748b;margin-top:2px;">양도소득세</div>
+          <div style="margin-top:6px;">
+            <span style="background:#fef3c7;color:#92400e;font-size:9px;padding:1px 6px;border-radius:99px;">해외주식</span>
+          </div>
+        </div>
+        <div style="background:#f1f5f9;border-radius:12px;padding:14px;text-align:center;">
+          <div style="font-size:24px;margin-bottom:4px;">🏢</div>
+          <div style="font-weight:600;font-size:13px;">퇴직소득세</div>
+          <div style="font-size:11px;color:#64748b;margin-top:2px;">6단계 세금 계산</div>
+          <div style="margin-top:6px;">
+            <span style="background:#e0e7ff;color:#3730a3;font-size:9px;padding:1px 6px;border-radius:99px;">IRP</span>
+          </div>
+        </div>
+        <div style="background:#f1f5f9;border-radius:12px;padding:14px;text-align:center;">
+          <div style="font-size:24px;margin-bottom:4px;">⚠️</div>
+          <div style="font-weight:600;font-size:13px;">금융소득종합과세</div>
+          <div style="font-size:11px;color:#64748b;margin-top:2px;">2,000만원 판별</div>
+          <div style="margin-top:6px;">
+            <span style="background:#fee2e2;color:#991b1b;font-size:9px;padding:1px 6px;border-radius:99px;">일반</span>
+          </div>
+        </div>
+        <div style="background:#f1f5f9;border-radius:12px;padding:14px;text-align:center;">
+          <div style="font-size:24px;margin-bottom:4px;">🎯</div>
+          <div style="font-weight:600;font-size:13px;">절세 스코어</div>
+          <div style="font-size:11px;color:#64748b;margin-top:2px;">내 절세 효율 진단</div>
+          <div style="margin-top:6px;">
+            <span style="background:#f3e8ff;color:#6b21a8;font-size:9px;padding:1px 6px;border-radius:99px;">종합</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Option B: List style (current) enhanced -->
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-body">
+      <h3>B. 세로 리스트 (현재 스타일 강화)</h3>
+      <p>기존 세로 카드 리스트를 유지하되 계좌 배지와 아이콘 강화. 스크롤이 길어지지만 정보 밀도가 높음</p>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:12px;">
+        <div style="background:#f1f5f9;border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px;">
+          <span style="font-size:20px;">💰</span>
+          <div style="flex:1;">
+            <div style="font-weight:600;font-size:13px;">연금저축 · IRP 세액공제</div>
+            <div style="font-size:11px;color:#64748b;">세액공제 금액과 최적 납입 전략 확인</div>
+          </div>
+          <div style="display:flex;gap:3px;">
+            <span style="background:#dbeafe;color:#1e40af;font-size:9px;padding:1px 5px;border-radius:99px;">연금저축</span>
+            <span style="background:#dbeafe;color:#1e40af;font-size:9px;padding:1px 5px;border-radius:99px;">IRP</span>
+          </div>
+          <span style="color:#94a3b8;">›</span>
+        </div>
+        <div style="background:#f1f5f9;border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px;">
+          <span style="font-size:20px;">📊</span>
+          <div style="flex:1;">
+            <div style="font-weight:600;font-size:13px;">ISA 손익통산</div>
+            <div style="font-size:11px;color:#64748b;">비과세 한도와 절세액 계산</div>
+          </div>
+          <span style="color:#94a3b8;">›</span>
+        </div>
+        <div style="background:#f1f5f9;border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px;opacity:0.5;">
+          <span style="font-size:20px;">...</span>
+          <div style="font-size:12px;color:#94a3b8;">+ 4개 더</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Option C: Hybrid -->
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-body">
+      <h3>C. 하이브리드 (상단 2열 + 하단 강조 배너)</h3>
+      <p>5개 계산기는 2열 그리드, 절세 스코어는 하단에 풀-와이드 CTA 배너로 분리해 동선 강조</p>
+      <div style="margin-top:12px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <div style="background:#f1f5f9;border-radius:10px;padding:10px;text-align:center;">
+            <div style="font-size:18px;">💰</div>
+            <div style="font-weight:600;font-size:12px;">연금저축·IRP</div>
+          </div>
+          <div style="background:#f1f5f9;border-radius:10px;padding:10px;text-align:center;">
+            <div style="font-size:18px;">📊</div>
+            <div style="font-weight:600;font-size:12px;">ISA</div>
+          </div>
+          <div style="background:#f1f5f9;border-radius:10px;padding:10px;text-align:center;">
+            <div style="font-size:18px;">🌍</div>
+            <div style="font-weight:600;font-size:12px;">해외주식</div>
+          </div>
+          <div style="background:#f1f5f9;border-radius:10px;padding:10px;text-align:center;">
+            <div style="font-size:18px;">🏢</div>
+            <div style="font-weight:600;font-size:12px;">퇴직소득세</div>
+          </div>
+          <div style="background:#f1f5f9;border-radius:10px;padding:10px;text-align:center;grid-column:1/3;">
+            <div style="font-size:18px;">⚠️</div>
+            <div style="font-weight:600;font-size:12px;">금융소득종합과세</div>
+          </div>
+        </div>
+        <div style="margin-top:8px;background:linear-gradient(135deg,#1B3A5C,#2d5a8c);border-radius:12px;padding:14px;display:flex;align-items:center;gap:10px;">
+          <div style="font-size:24px;">🎯</div>
+          <div style="flex:1;">
+            <div style="font-weight:600;font-size:13px;color:white;">내 절세 효율 점검하기</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.7);">절세 스코어로 개선 포인트를 확인하세요</div>
+          </div>
+          <span style="color:rgba(255,255,255,0.6);font-size:18px;">→</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

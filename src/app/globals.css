@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Pretendard (한국어 최적화) ──────────────────── */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css");
+
+/* ── Light mode ─────────────────────────────────── */
+:root {
+  --background: #FAFBFC;
+  --foreground: #0F172A;
+  --card: #FFFFFF;
+  --card-foreground: #1A1A2E;
+  --primary: #1B3A5C;
+  --primary-foreground: #FFFFFF;
+  --accent: #B8902A;
+  --accent-foreground: #FFFBF0;
+  --secondary: #1A7F6E;
+  --secondary-foreground: #FFFFFF;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --border: #E2E8F0;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --destructive: #EF4444;
+}
+
+/* ── Dark mode ───────────────────────────────────��� */
+.dark {
+  --background: #0B1121;
+  --foreground: #E2E8F0;
+  --card: #162032;
+  --card-foreground: #E2E8F0;
+  --primary: #5B9BD5;
+  --primary-foreground: #FFFFFF;
+  --accent: #D4A843;
+  --accent-foreground: #1A1A2E;
+  --secondary: #3DBEA6;
+  --secondary-foreground: #FFFFFF;
+  --muted: #1E293B;
+  --muted-foreground: #94A3B8;
+  --border: #2D3B4E;
+  --success: #34D399;
+  --warning: #FBBF24;
+  --destructive: #F87171;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+}
+
+/* ── Slider ─────────────────────────────────────── */
+.slider-track {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.slider-track::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 22px;
+  width: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  border: 3px solid white;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.slider-track::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+.slider-track::-moz-range-thumb {
+  height: 22px;
+  width: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  border: 3px solid white;
+}
+
+/* ── Animations ─────────────────────────────────── */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseGold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 144, 42, 0.25); }
+  50%      { box-shadow: 0 0 0 8px rgba(184, 144, 42, 0); }
+}
