@@ -4,6 +4,13 @@ import ThemeProvider from "@/components/layout/ThemeProvider";
 import BottomNav from "@/components/layout/BottomNav";
 import "./globals.css";
 
+const pretendard = localFont({
+  src: "./fonts/PretendardVariable.woff2",
+  variable: "--font-pretendard",
+  display: "swap",
+  weight: "45 920",
+  preload: true,
+});
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
   variable: "--font-geist-sans",
@@ -49,7 +56,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
+        className={`${pretendard.variable} ${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
       >
         <ThemeProvider>
           <div className="mx-auto min-h-screen max-w-lg pb-20">

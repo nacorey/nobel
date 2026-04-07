@@ -8,6 +8,7 @@ import ResultBox from "@/components/ui/ResultBox";
 import Accordion from "@/components/ui/Accordion";
 import { fmtMan } from "@/lib/utils/format";
 import { calcISATax } from "@/lib/tax-engine";
+import { useDebounce } from "@/lib/hooks/useDebounce";
 
 const ACCORDION_ITEMS = [
   {
@@ -27,12 +28,15 @@ export default function IsaCalculator() {
   const [loss, setLoss] = useState(200);
   const [isLowIncome, setIsLowIncome] = useState(false);
 
+  const dProfit = useDebounce(profit);
+  const dLoss = useDebounce(loss);
+
   const result = useMemo(
-    () => calcISATax(profit, loss, isLowIncome ? "lowincome" : "general"),
-    [profit, loss, isLowIncome]
+    () => calcISATax(dProfit, dLoss, isLowIncome ? "lowincome" : "general"),
+    [dProfit, dLoss, isLowIncome]
   );
 
-  const regularTax = profit * 0.154;
+  const regularTax = dProfit * 0.154;
 
   return (
     <div className="space-y-6">

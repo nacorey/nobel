@@ -2,8 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Pretendard (한국어 최적화) ──────────────────── */
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css");
+/* ── Pretendard: next/font/local로 이동 (CDN 제거) ── */
 
 /* ── Light mode ─────────────────────────────────── */
 :root {

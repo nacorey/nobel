@@ -32,8 +32,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
-          "'Pretendard Variable'",
-          "Pretendard",
+          "var(--font-pretendard)",
           "var(--font-geist-sans)",
           "system-ui",
           "sans-serif",

@@ -1,20 +1,8 @@
 "use client";
 
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback } from "react";
 import { calcRetirementTax } from "@/lib/tax-engine";
-
-/* ================================================================
-   Hooks
-   ================================================================ */
-
-function useDebounce<T>(value: T, ms: number): T {
-  const [d, setD] = useState(value);
-  useEffect(() => {
-    const id = setTimeout(() => setD(value), ms);
-    return () => clearTimeout(id);
-  }, [value, ms]);
-  return d;
-}
+import { useDebounce } from "@/lib/hooks/useDebounce";
 
 /* ================================================================
    Formatters (만원 단위)
@@ -172,8 +160,8 @@ export default function RetirementTaxCalculator() {
   const [stepsOpen, setStepsOpen] = useState(false);
 
   /* ── 500ms 디바운스 → 계산 ──────────────────── */
-  const dPay = useDebounce(pay, 500);
-  const dYears = useDebounce(years, 500);
+  const dPay = useDebounce(pay);
+  const dYears = useDebounce(years);
 
   const result = useMemo(
     () => calcRetirementTax(dPay, dYears),

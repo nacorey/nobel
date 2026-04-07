@@ -8,6 +8,7 @@ import ResultBox from "@/components/ui/ResultBox";
 import Accordion from "@/components/ui/Accordion";
 import { fmtMan, cn } from "@/lib/utils/format";
 import { calcFinancialIncomeTax } from "@/lib/tax-engine";
+import { useDebounce } from "@/lib/hooks/useDebounce";
 
 const ACCORDION_ITEMS = [
   {
@@ -40,9 +41,12 @@ export default function FinancialIncomeCalculator() {
   const [interest, setInterest] = useState(800);
   const [dividend, setDividend] = useState(500);
 
+  const dInterest = useDebounce(interest);
+  const dDividend = useDebounce(dividend);
+
   const result = useMemo(
-    () => calcFinancialIncomeTax(interest, dividend),
-    [interest, dividend]
+    () => calcFinancialIncomeTax(dInterest, dDividend),
+    [dInterest, dDividend]
   );
 
   const gaugePercent = Math.min(result.usageRate, 100);

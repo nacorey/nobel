@@ -8,6 +8,7 @@ import ResultBox from "@/components/ui/ResultBox";
 import Accordion from "@/components/ui/Accordion";
 import { fmtMan } from "@/lib/utils/format";
 import { calcPensionCredit } from "@/lib/tax-engine";
+import { useDebounce } from "@/lib/hooks/useDebounce";
 
 const ACCORDION_ITEMS = [
   {
@@ -27,12 +28,16 @@ export default function PensionCalculator() {
   const [pension, setPension] = useState(400);
   const [irp, setIrp] = useState(300);
 
+  const dSalary = useDebounce(salary);
+  const dPension = useDebounce(pension);
+  const dIrp = useDebounce(irp);
+
   const result = useMemo(
-    () => calcPensionCredit(salary, pension, irp),
-    [salary, pension, irp]
+    () => calcPensionCredit(dSalary, dPension, dIrp),
+    [dSalary, dPension, dIrp]
   );
 
-  const totalContrib = Math.min(pension, 600) + Math.min(irp, result.maxContrib - Math.min(pension, 600));
+  const totalContrib = Math.min(dPension, 600) + Math.min(dIrp, result.maxContrib - Math.min(dPension, 600));
   const remaining = result.maxContrib - totalContrib;
 
   return (

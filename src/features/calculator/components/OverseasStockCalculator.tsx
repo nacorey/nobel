@@ -8,6 +8,7 @@ import ResultBox from "@/components/ui/ResultBox";
 import Accordion from "@/components/ui/Accordion";
 import { fmtMan } from "@/lib/utils/format";
 import { calcOverseasStockTax } from "@/lib/tax-engine";
+import { useDebounce } from "@/lib/hooks/useDebounce";
 
 const ACCORDION_ITEMS = [
   {
@@ -26,9 +27,12 @@ export default function OverseasStockCalculator() {
   const [gains, setGains] = useState(1500);
   const [losses, setLosses] = useState(300);
 
+  const dGains = useDebounce(gains);
+  const dLosses = useDebounce(losses);
+
   const result = useMemo(
-    () => calcOverseasStockTax(gains, losses, 0),
-    [gains, losses]
+    () => calcOverseasStockTax(dGains, dLosses, 0),
+    [dGains, dLosses]
   );
 
   return (

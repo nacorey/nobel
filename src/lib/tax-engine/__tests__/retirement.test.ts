@@ -307,16 +307,139 @@ describe("calcRetirementTax (6단계 통합)", () => {
   });
 
   test("환산급여가 800 이하 → 과세표준 0", () => {
-    // 퇴직급여 = 근속연수공제 + 아주 작은 금액 → 환산급여 ≤ 800
-    // 공제 = 100×1 = 100, 퇴직소득금액 200, after=100, env=100/1*12=1200
-    // 이 경우 1200>800 이므로 더 작은 값 사용
-    // 공제 = 500 (5년), pay = 510, after=10, env=10/5*12=24
     const r = calcRetirementTax(510, 5);
     expect(r.deduct1).toBe(500);
     expect(r.envSalary).toBeCloseTo(24);
-    // 24 ≤ 800 → 전액공제
     expect(r.deduct2).toBeCloseTo(24);
     expect(r.taxBase).toBeCloseTo(0);
     expect(r.retirementTax).toBeCloseTo(0);
+  });
+});
+
+// ─────────────────────────────────────────────────────────
+// 퇴직소득세 매트릭스: 근속 1·5·10·20·30·40년 × 퇴직금 1천·5천·1억·5억
+// ─────────────────────────────────────────────────────────
+describe("calcRetirementTax — 근속×퇴직금 매트릭스", () => {
+  // [retirementPay, yearsWorked, expectedTax]
+  // 수작업 검증: 6단계 계산 공식에 따라 산출
+  test.each([
+    // ── 퇴직금 1,000만원 ──
+    [1_000, 1, 42.875],
+    [1_000, 5, 4],
+    [1_000, 10, 0], // 공제(1500) > 퇴직금
+    [1_000, 20, 0],
+    [1_000, 30, 0],
+    [1_000, 40, 0],
+
+    // ── 퇴직금 5,000만원 ──
+    [5_000, 1, 902.1667],
+    [5_000, 5, 214.375],
+    [5_000, 10, 68],
+    [5_000, 20, 0], // 환산급여 600 ≤ 800 → 전액공제
+    [5_000, 30, 0],
+    [5_000, 40, 0],
+
+    // ── 퇴직금 10,000만원 (1억) ──
+    [10_000, 1, 2239.75],
+    [10_000, 5, 941.875],
+    [10_000, 10, 387.5],
+    [10_000, 20, 112],
+    [10_000, 30, 24],
+    [10_000, 40, 0],
+
+    // ── 퇴직금 50,000만원 (5억) ──
+    [50_000, 1, 13871.125],
+    [50_000, 5, 11198.75],
+    [50_000, 10, 8891.6667],
+    [50_000, 20, 5307.5],
+    [50_000, 30, 3234],
+    [50_000, 40, 2045],
+  ])(
+    "퇴직금 %d만원 · 근속 %d년 → 세금 ≈ %f만원",
+    (pay, years, expectedTax) => {
+      const r = calcRetirementTax(pay, years);
+      expect(r.retirementTax).toBeCloseTo(expectedTax, 1);
+    }
+  );
+});
+
+// ─────────────────────────────────────────────────────────
+// 환산급여공제 구간 경계 정밀 테스트 (800·7000·10000·30000)
+// ─────────────────────────────────────────────────────────
+describe("getConvertedSalaryDeduction — 구간 경계 정밀", () => {
+  test.each([
+    // 경계값 정확히 위
+    [800, 800],
+    [7_000, 4520],
+    [10_000, 6170],
+    [30_000, 15170],
+  ])("경계값 %d → 공제 %d", (salary, expected) => {
+    expect(getConvertedSalaryDeduction(salary)).toBeCloseTo(expected);
+  });
+
+  test.each([
+    // 경계값 +1 (다음 구간 진입)
+    [801, 800.6],
+    [7_001, 4520.55],
+    [10_001, 6170.45],
+    [30_001, 15170.35],
+  ])("경계값+1: %d → 공제 %d", (salary, expected) => {
+    expect(getConvertedSalaryDeduction(salary)).toBeCloseTo(expected, 1);
+  });
+
+  test.each([
+    // 경계값 −1 (직전 구간)
+    [799, 799],
+    [6_999, 4519.4],
+    [9_999, 6169.45],
+    [29_999, 15169.55],
+  ])("경계값−1: %d → 공제 %d", (salary, expected) => {
+    expect(getConvertedSalaryDeduction(salary)).toBeCloseTo(expected, 1);
+  });
+});
+
+// ─────────────────────────────────────────────────────────
+// 음수 / 0 / 이상값 방어 처리
+// ─────────────────────────────────────────────────────────
+describe("calcRetirementTax — 방어 처리 (음수·0·이상값)", () => {
+  test("퇴직급여 음수 → 전부 0", () => {
+    const r = calcRetirementTax(-5000, 10);
+    expect(r.retirementTax).toBe(0);
+    expect(r.effectiveRate).toBe(0);
+  });
+
+  test("근속연수 음수 → 전부 0", () => {
+    const r = calcRetirementTax(10000, -5);
+    expect(r.retirementTax).toBe(0);
+  });
+
+  test("퇴직급여 0, 근속연수 0 → 전부 0", () => {
+    const r = calcRetirementTax(0, 0);
+    expect(r.retirementTax).toBe(0);
+    expect(r.effectiveRate).toBe(0);
+  });
+
+  test("퇴직급여 매우 큰 값 (100억)", () => {
+    const r = calcRetirementTax(1_000_000, 30);
+    expect(r.retirementTax).toBeGreaterThan(0);
+    expect(r.effectiveRate).toBeGreaterThan(0);
+    expect(r.effectiveRate).toBeLessThan(45); // 최고세율 이하
+  });
+
+  test("근속연수 소수점 0.5 → 내림 0 → 전부 0", () => {
+    const r = calcRetirementTax(10000, 0.5);
+    expect(r.retirementTax).toBe(0);
+  });
+
+  test("getServiceYearDeduction 음수 → 0", () => {
+    expect(getServiceYearDeduction(-10)).toBe(0);
+  });
+
+  test("getConvertedSalaryDeduction 음수 → 0", () => {
+    expect(getConvertedSalaryDeduction(-500)).toBe(0);
+  });
+
+  test("getIncomeTax 음수 → 0", () => {
+    expect(getIncomeTax(-1000)).toBe(0);
   });
 });
