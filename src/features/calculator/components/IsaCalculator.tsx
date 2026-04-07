@@ -4,17 +4,23 @@ import { useState, useMemo } from "react";
 import SliderInput from "@/components/ui/SliderInput";
 import Banner from "@/components/ui/Banner";
 import LegalDisclaimer from "@/components/ui/LegalDisclaimer";
+import ResultBox from "@/components/ui/ResultBox";
+import Accordion from "@/components/ui/Accordion";
+import { fmtMan } from "@/lib/utils/format";
 import { calcISATax } from "@/lib/tax-engine";
 
-function fmtMan(v: number): string {
-  const r = Math.round(v);
-  if (r >= 10_000) {
-    const eok = Math.floor(r / 10_000);
-    const man = r % 10_000;
-    return man > 0 ? `${eok}억 ${man.toLocaleString("ko-KR")}만원` : `${eok}억원`;
-  }
-  return `${r.toLocaleString("ko-KR")}만원`;
-}
+const ACCORDION_ITEMS = [
+  {
+    title: "손익통산이란?",
+    content:
+      "같은 ISA 계좌 내에서 발생한 수익과 손실을 상계한 뒤, 순이익에만 과세하는 방식입니다. 일반 계좌에서는 이익 종목에 대해서만 과세되므로, ISA의 손익통산은 실질적인 절세 효과를 줍니다.",
+  },
+  {
+    title: "9.9% 분리과세 vs 15.4% 일반과세",
+    content:
+      "ISA는 비과세 한도를 초과한 금액에 9.9%만 과세됩니다. 일반 계좌에서는 이자·배당에 15.4%가 원천징수되며, 손실 상계도 불가능합니다.",
+  },
+];
 
 export default function IsaCalculator() {
   const [profit, setProfit] = useState(1000);
@@ -25,6 +31,8 @@ export default function IsaCalculator() {
     () => calcISATax(profit, loss, isLowIncome ? "lowincome" : "general"),
     [profit, loss, isLowIncome]
   );
+
+  const regularTax = profit * 0.154;
 
   return (
     <div className="space-y-6">
@@ -58,30 +66,31 @@ export default function IsaCalculator() {
         </label>
       </div>
 
-      {result.savedTax > 0 && (
+      {result.savedTax > 0 ? (
         <Banner variant="success">
-          ISA로 <strong>{fmtMan(result.savedTax)}</strong> 절세할 수 있습니다
-          (일반과세 대비)
+          일반 계좌였다면 <strong>{fmtMan(regularTax)}</strong>을 냈을 텐데,
+          ISA로 <strong>{fmtMan(result.savedTax)}</strong> 아꼈습니다.
+        </Banner>
+      ) : result.netProfit <= 0 ? (
+        <Banner variant="info">
+          손실이 수익보다 큽니다. ISA에서는 순수익이 0 이하면 세금이 없습니다.
+        </Banner>
+      ) : (
+        <Banner variant="accent">
+          ISA 세금 <strong>{fmtMan(result.tax)}</strong> (9.9% 분리과세)
         </Banner>
       )}
 
       <div className="grid grid-cols-2 gap-3">
         <ResultBox label="손익통산 순수익" value={fmtMan(result.netProfit)} />
         <ResultBox label="비과세 한도" value={fmtMan(result.taxFreeLimit)} />
-        <ResultBox label="ISA 세금 (9.9%)" value={fmtMan(result.tax)} />
+        <ResultBox label="ISA 세금 (9.9%)" value={fmtMan(result.tax)} highlight />
         <ResultBox label="절세액" value={fmtMan(result.savedTax)} />
       </div>
 
-      <LegalDisclaimer />
-    </div>
-  );
-}
+      <Accordion items={ACCORDION_ITEMS} />
 
-function ResultBox({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-xl bg-muted/50 px-4 py-3">
-      <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="mt-0.5 text-lg font-bold tabular-nums">{value}</p>
+      <LegalDisclaimer />
     </div>
   );
 }
