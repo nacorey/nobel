@@ -31,8 +31,8 @@ export default function HomePage() {
         <Card className="p-5">
           <div className="grid grid-cols-5 gap-4 items-center">
             <div className="col-span-3">
-              <p className="text-xs text-muted-foreground">올해 절세 가능액</p>
-              <p className="mt-1 text-3xl font-bold text-success">127만원</p>
+              <p className="text-sm text-muted-foreground">올해 절세 가능액</p>
+              <p className="mt-1 text-4xl font-bold text-success">127만원</p>
               <p className="mt-2 text-xs text-muted-foreground">
                 총 자산 {formatKRW(TOTAL_BALANCE, true)} · 수익률{" "}
                 <span className={TOTAL_RETURN >= 0 ? "text-success" : "text-destructive"}>
