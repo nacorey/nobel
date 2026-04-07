@@ -55,3 +55,16 @@ export function formatKRWFull(amount: number): string {
 export function cn(...classes: (string | undefined | null | false)[]): string {
   return classes.filter(Boolean).join(" ");
 }
+
+/**
+ * 만원 단위 → "X억 Y만원" 또는 "Y만원" 포맷 (계산기 결과 표시용)
+ */
+export function fmtMan(v: number): string {
+  const r = Math.round(v);
+  if (r >= 10_000) {
+    const eok = Math.floor(r / 10_000);
+    const man = r % 10_000;
+    return man > 0 ? `${eok}억 ${man.toLocaleString("ko-KR")}만원` : `${eok}억원`;
+  }
+  return `${r.toLocaleString("ko-KR")}만원`;
+}
