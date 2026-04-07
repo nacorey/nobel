@@ -10,17 +10,15 @@ interface ScoreGaugeProps {
 }
 
 function getScoreColor(score: number): string {
-  if (score >= 80) return "text-success";
-  if (score >= 60) return "text-nobel-gold";
-  if (score >= 40) return "text-warning";
+  if (score >= 71) return "text-success";
+  if (score >= 41) return "text-warning";
   return "text-destructive";
 }
 
 function getScoreLabel(score: number): string {
-  if (score >= 80) return "우수";
-  if (score >= 60) return "양호";
-  if (score >= 40) return "보통";
-  return "개선 필요";
+  if (score >= 71) return "최적";
+  if (score >= 41) return "보통";
+  return "위험";
 }
 
 const sizeMap = {
