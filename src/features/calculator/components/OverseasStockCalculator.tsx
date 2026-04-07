@@ -4,17 +4,23 @@ import { useState, useMemo } from "react";
 import SliderInput from "@/components/ui/SliderInput";
 import Banner from "@/components/ui/Banner";
 import LegalDisclaimer from "@/components/ui/LegalDisclaimer";
+import ResultBox from "@/components/ui/ResultBox";
+import Accordion from "@/components/ui/Accordion";
+import { fmtMan } from "@/lib/utils/format";
 import { calcOverseasStockTax } from "@/lib/tax-engine";
 
-function fmtMan(v: number): string {
-  const r = Math.round(v);
-  if (r >= 10_000) {
-    const eok = Math.floor(r / 10_000);
-    const man = r % 10_000;
-    return man > 0 ? `${eok}억 ${man.toLocaleString("ko-KR")}만원` : `${eok}억원`;
-  }
-  return `${r.toLocaleString("ko-KR")}만원`;
-}
+const ACCORDION_ITEMS = [
+  {
+    title: "양도소득세란?",
+    content:
+      "주식을 팔아서 생긴 이익(양도차익)에 부과되는 세금입니다. 해외주식은 연간 순이익 250만원까지 비과세이며, 초과분에 22%(양도소득세 20% + 지방소득세 2%)가 부과됩니다.",
+  },
+  {
+    title: "손익통산과 기본공제 250만원",
+    content:
+      "같은 해에 발생한 해외주식 양도차익과 양도차손을 합산(손익통산)한 뒤, 순이익에서 250만원을 공제합니다. 손실 종목이 있다면 연내에 매도하여 이익과 상계하는 것이 절세 전략입니다.",
+  },
+];
 
 export default function OverseasStockCalculator() {
   const [gains, setGains] = useState(1500);
@@ -52,12 +58,12 @@ export default function OverseasStockCalculator() {
 
       {result.tax === 0 ? (
         <Banner variant="success">
-          기본공제(250만원) 이내로 납부할 세금이 없습니다
+          기본공제(250만원) 이내로 납부할 세금이 없습니다.
         </Banner>
       ) : (
         <Banner variant="warning">
-          해외주식 양도소득세 <strong>{fmtMan(result.tax)}</strong>을
-          신고·납부해야 합니다 (매년 5월)
+          올해 예상 납부액 <strong>{fmtMan(result.tax)}</strong> — 매년 5월 신고
+          필수. 손실 종목이 있다면 연내 매도로 절세 가능합니다.
         </Banner>
       )}
 
@@ -69,40 +75,9 @@ export default function OverseasStockCalculator() {
         <ResultBox label="실효세율" value={`${result.effectiveRate.toFixed(1)}%`} />
       </div>
 
-      <div className="rounded-xl bg-muted/50 p-4 text-sm text-muted-foreground space-y-1">
-        <p>&#8226; 기본공제 250만원까지 비과세</p>
-        <p>&#8226; 같은 해 발생한 해외주식 손실과 이익은 상계 가능</p>
-        <p>&#8226; 매년 5월 1일~31일 양도소득세 확정신고 필요</p>
-      </div>
+      <Accordion items={ACCORDION_ITEMS} />
 
       <LegalDisclaimer />
-    </div>
-  );
-}
-
-function ResultBox({
-  label,
-  value,
-  highlight = false,
-}: {
-  label: string;
-  value: string;
-  highlight?: boolean;
-}) {
-  return (
-    <div
-      className={`rounded-xl px-4 py-3 ${
-        highlight ? "bg-primary/10 border border-primary/20" : "bg-muted/50"
-      }`}
-    >
-      <p className="text-xs text-muted-foreground">{label}</p>
-      <p
-        className={`mt-0.5 text-lg font-bold tabular-nums ${
-          highlight ? "text-primary" : ""
-        }`}
-      >
-        {value}
-      </p>
     </div>
   );
 }
