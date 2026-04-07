@@ -4,17 +4,23 @@ import { useState, useMemo } from "react";
 import SliderInput from "@/components/ui/SliderInput";
 import Banner from "@/components/ui/Banner";
 import LegalDisclaimer from "@/components/ui/LegalDisclaimer";
+import ResultBox from "@/components/ui/ResultBox";
+import Accordion from "@/components/ui/Accordion";
+import { fmtMan } from "@/lib/utils/format";
 import { calcPensionCredit } from "@/lib/tax-engine";
 
-function fmtMan(v: number): string {
-  const r = Math.round(v);
-  if (r >= 10_000) {
-    const eok = Math.floor(r / 10_000);
-    const man = r % 10_000;
-    return man > 0 ? `${eok}억 ${man.toLocaleString("ko-KR")}만원` : `${eok}억원`;
-  }
-  return `${r.toLocaleString("ko-KR")}만원`;
-}
+const ACCORDION_ITEMS = [
+  {
+    title: "세액공제란?",
+    content:
+      "납입한 금액의 일정 비율을 연말정산 시 돌려받는 제도입니다. 소득공제와 달리 과세표준이 아닌 세금 자체를 깎아주기 때문에 실질 혜택이 더 직접적입니다.",
+  },
+  {
+    title: "공제율이 왜 다를까?",
+    content:
+      "총급여 5,500만원 이하는 16.5%, 초과는 13.2%가 적용됩니다. 상대적으로 소득이 낮은 분에게 더 높은 혜택을 주기 위한 세법 설계입니다.",
+  },
+];
 
 export default function PensionCalculator() {
   const [salary, setSalary] = useState(5000);
@@ -25,6 +31,9 @@ export default function PensionCalculator() {
     () => calcPensionCredit(salary, pension, irp),
     [salary, pension, irp]
   );
+
+  const totalContrib = Math.min(pension, 600) + Math.min(irp, result.maxContrib - Math.min(pension, 600));
+  const remaining = result.maxContrib - totalContrib;
 
   return (
     <div className="space-y-6">
@@ -62,32 +71,31 @@ export default function PensionCalculator() {
       </div>
 
       <Banner variant="accent">
-        연말정산 시 <strong>{fmtMan(result.creditAmount)}</strong>을 돌려받을 수
-        있습니다 (공제율 {result.creditRate}%)
+        {remaining > 0 ? (
+          <>
+            연말정산에서 <strong>{fmtMan(result.creditAmount)}</strong>을 돌려받을
+            수 있습니다. 한도까지 <strong>{fmtMan(remaining)}</strong> 여유가
+            있습니다.
+          </>
+        ) : (
+          <>
+            납입 한도를 최대로 활용하고 있습니다! 예상 공제액{" "}
+            <strong>{fmtMan(result.creditAmount)}</strong> (공제율{" "}
+            {result.creditRate}%)
+          </>
+        )}
       </Banner>
 
       <div className="grid grid-cols-2 gap-3">
-        <ResultBox label="세액공제 금액" value={fmtMan(result.creditAmount)} />
+        <ResultBox label="세액공제 금액" value={fmtMan(result.creditAmount)} highlight />
         <ResultBox label="적용 공제율" value={`${result.creditRate}%`} />
         <ResultBox label="합산 한도" value={fmtMan(result.maxContrib)} />
+        <ResultBox label="잔여 한도" value={fmtMan(remaining)} />
       </div>
 
-      <div className="rounded-xl bg-muted/50 p-4 text-sm text-muted-foreground space-y-1">
-        <p>&#8226; 총급여 5,500만원 이하: 세액공제율 <strong>16.5%</strong></p>
-        <p>&#8226; 총급여 5,500만원 초과: 세액공제율 <strong>13.2%</strong></p>
-        <p>&#8226; 연금저축 한도: 연 <strong>600만원</strong> / IRP 합산: 연 <strong>900만원</strong></p>
-      </div>
+      <Accordion items={ACCORDION_ITEMS} />
 
       <LegalDisclaimer />
-    </div>
-  );
-}
-
-function ResultBox({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-xl bg-muted/50 px-4 py-3">
-      <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="mt-0.5 text-lg font-bold tabular-nums">{value}</p>
     </div>
   );
 }
