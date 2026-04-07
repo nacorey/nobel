@@ -71,9 +71,9 @@ export default function IsaCalculator() {
           일반 계좌였다면 <strong>{fmtMan(regularTax)}</strong>을 냈을 텐데,
           ISA로 <strong>{fmtMan(result.savedTax)}</strong> 아꼈습니다.
         </Banner>
-      ) : result.netProfit <= 0 ? (
+      ) : result.netProfit === 0 ? (
         <Banner variant="info">
-          손실이 수익보다 큽니다. ISA에서는 순수익이 0 이하면 세금이 없습니다.
+          순수익이 없어 과세 대상이 아닙니다.
         </Banner>
       ) : (
         <Banner variant="accent">
