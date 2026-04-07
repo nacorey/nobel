@@ -26,6 +26,9 @@ const config: Config = {
         success: "var(--success)",
         warning: "var(--warning)",
         destructive: "var(--destructive)",
+        "nobel-navy": "#1B3A5C",
+        "nobel-blue": "#2D5A8C",
+        "nobel-gold": "#B8902A",
       },
       fontFamily: {
         sans: [

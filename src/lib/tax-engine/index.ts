@@ -16,3 +16,5 @@ export type { RetirementTaxResult } from "./retirement";
 export type { PensionCreditResult } from "./pension";
 export type { ISATaxResult } from "./isa";
 export type { OverseasStockTaxResult } from "./overseas-stock";
+export { calcFinancialIncomeTax } from "./financial-income";
+export type { FinancialIncomeResult } from "./financial-income";
